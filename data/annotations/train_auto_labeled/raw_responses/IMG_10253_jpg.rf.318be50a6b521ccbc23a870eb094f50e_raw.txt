@@ -1,0 +1,49 @@
+图片: IMG_10253_jpg.rf.318be50a6b521ccbc23a870eb094f50e.jpg
+图片尺寸: 640x640
+提取的数字(前30): [392.0, 500.0, 420.0, 525.0, 0.95, 370.0, 500.0, 425.0, 640.0, 0.92, 355.0, 520.0, 640.0, 640.0, 0.98, 1.0, 1.0, 0.0, 80.0, 2016.0, 5.2, 1.0, 59.0, 2011.0, 3.1, 3.0]
+最大数字: 2016.0
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "helmet",
+      "bbox": [392, 500, 420, 525],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [370, 500, 425, 640],
+      "confidence": 0.92
+    },
+    {
+      "category": "mewp",
+      "bbox": [355, 520, 640, 640],
+      "confidence": 0.98
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "高空作业平台作业",
+    "person_count": 1,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.0,
+      "issues": ["工人未佩戴安全带"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "高处作业人员在mewp平台上未系安全带，存在高空坠落隐患",
+        "severity": "高"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": ["JGJ_80_2016_5.2.1", "JGJ_59_2011_3.1.3"],
+    "rectification_suggestions": [
+      "立即停止作业，要求人员正确佩戴全身式安全带并确保卡扣有效连接",
+      "对作业人员进行高处作业安全规范再培训，重点强调安全带使用要求",
+      "检查mewp平台安全防护装置有效性，确保临边防护可靠"
+    ]
+  }
+}

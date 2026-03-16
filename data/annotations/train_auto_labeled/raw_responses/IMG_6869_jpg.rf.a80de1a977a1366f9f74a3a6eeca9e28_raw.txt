@@ -1,0 +1,170 @@
+图片: IMG_6869_jpg.rf.a80de1a977a1366f9f74a3a6eeca9e28.jpg
+图片尺寸: 640x640
+提取的数字(前30): [112.0, 367.0, 195.0, 428.0, 0.95, 200.0, 410.0, 246.0, 446.0, 0.94, 251.0, 384.0, 295.0, 423.0, 0.93, 371.0, 357.0, 428.0, 406.0, 0.96, 423.0, 387.0, 457.0, 417.0, 0.92, 462.0, 365.0, 507.0, 410.0, 0.95]
+最大数字: 507.0
+警告: 所有坐标<=1000，可能是0-1000归一化格式!
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "helmet",
+      "bbox": [112, 367, 195, 428],
+      "confidence": 0.95
+    },
+    {
+      "category": "helmet",
+      "bbox": [200, 410, 246, 446],
+      "confidence": 0.94
+    },
+    {
+      "category": "helmet",
+      "bbox": [251, 384, 295, 423],
+      "confidence": 0.93
+    },
+    {
+      "category": "helmet",
+      "bbox": [371, 357, 428, 406],
+      "confidence": 0.96
+    },
+    {
+      "category": "helmet",
+      "bbox": [423, 387, 457, 417],
+      "confidence": 0.92
+    },
+    {
+      "category": "helmet",
+      "bbox": [462, 365, 507, 410],
+      "confidence": 0.95
+    },
+    {
+      "category": "helmet",
+      "bbox": [564, 414, 609, 450],
+      "confidence": 0.94
+    },
+    {
+      "category": "helmet",
+      "bbox": [609, 403, 646, 435],
+      "confidence": 0.93
+    },
+    {
+      "category": "helmet",
+      "bbox": [675, 381, 731, 428],
+      "confidence": 0.96
+    },
+    {
+      "category": "helmet",
+      "bbox": [748, 407, 789, 443],
+      "confidence": 0.92
+    },
+    {
+      "category": "helmet",
+      "bbox": [831, 403, 865, 434],
+      "confidence": 0.91
+    },
+    {
+      "category": "helmet",
+      "bbox": [893, 406, 926, 437],
+      "confidence": 0.90
+    },
+    {
+      "category": "helmet",
+      "bbox": [915, 417, 970, 457],
+      "confidence": 0.89
+    },
+    {
+      "category": "person",
+      "bbox": [53, 364, 229, 640],
+      "confidence": 0.97
+    },
+    {
+      "category": "person",
+      "bbox": [182, 409, 268, 640],
+      "confidence": 0.96
+    },
+    {
+      "category": "person",
+      "bbox": [243, 382, 326, 640],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [281, 321, 448, 640],
+      "confidence": 0.98
+    },
+    {
+      "category": "person",
+      "bbox": [428, 364, 542, 640],
+      "confidence": 0.94
+    },
+    {
+      "category": "person",
+      "bbox": [523, 412, 654, 640],
+      "confidence": 0.93
+    },
+    {
+      "category": "person",
+      "bbox": [596, 401, 664, 640],
+      "confidence": 0.92
+    },
+    {
+      "category": "person",
+      "bbox": [635, 381, 795, 640],
+      "confidence": 0.96
+    },
+    {
+      "category": "person",
+      "bbox": [732, 407, 806, 640],
+      "confidence": 0.91
+    },
+    {
+      "category": "person",
+      "bbox": [809, 403, 887, 640],
+      "confidence": 0.90
+    },
+    {
+      "category": "person",
+      "bbox": [873, 406, 945, 640],
+      "confidence": 0.89
+    },
+    {
+      "category": "person",
+      "bbox": [912, 415, 996, 640],
+      "confidence": 0.88
+    },
+    {
+      "category": "scaffolding",
+      "bbox": [285, 0, 639, 498],
+      "confidence": 0.99
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "脚手架搭设作业现场",
+    "person_count": 12,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.0,
+      "issues": ["所有人员未佩戴安全带"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "脚手架作业区域未配备安全带，人员进入高处作业时存在坠落隐患",
+        "severity": "高"
+      },
+      {
+        "type": "防护缺失",
+        "description": "脚手架临边防护栏杆未完全覆盖，存在临边坠落风险",
+        "severity": "中"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": ["JGJ_80_2016_4.1.1", "JGJ_59_2011_3.2.1"],
+    "rectification_suggestions": [
+      "立即为所有高处作业人员配备并强制使用全身式安全带",
+      "检查并完善脚手架临边防护栏杆，确保高度符合规范要求",
+      "加强现场安全培训，重点强调高处作业PPE使用规范"
+    ]
+  }
+}

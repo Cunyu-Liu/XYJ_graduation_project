@@ -1,0 +1,74 @@
+图片: IMG_4979_jpg.rf.8912e59d450236f8f5b6fa31db2393de.jpg
+图片尺寸: 640x640
+提取的数字(前30): [115.0, 12.0, 262.0, 148.0, 0.95, 475.0, 10.0, 622.0, 145.0, 0.95, 120.0, 208.0, 267.0, 356.0, 0.95, 478.0, 206.0, 625.0, 353.0, 0.95, 117.0, 206.0, 545.0, 638.0, 0.92, 475.0, 206.0, 638.0, 638.0, 0.92]
+最大数字: 638.0
+警告: 所有坐标<=1000，可能是0-1000归一化格式!
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "helmet",
+      "bbox": [115, 12, 262, 148],
+      "confidence": 0.95
+    },
+    {
+      "category": "helmet",
+      "bbox": [475, 10, 622, 145],
+      "confidence": 0.95
+    },
+    {
+      "category": "helmet",
+      "bbox": [120, 208, 267, 356],
+      "confidence": 0.95
+    },
+    {
+      "category": "helmet",
+      "bbox": [478, 206, 625, 353],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [117, 206, 545, 638],
+      "confidence": 0.92
+    },
+    {
+      "category": "person",
+      "bbox": [475, 206, 638, 638],
+      "confidence": 0.92
+    },
+    {
+      "category": "harness",
+      "bbox": [250, 350, 400, 500],
+      "confidence": 0.85
+    },
+    {
+      "category": "scaffolding",
+      "bbox": [0, 0, 640, 640],
+      "confidence": 0.90
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "脚手架搭设作业",
+    "person_count": 2,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.5,
+      "issues": ["工人B未佩戴安全带"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人B在脚手架上作业未系安全带",
+        "severity": "高"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": [],
+    "rectification_suggestions": [
+      "立即要求工人B正确佩戴安全带",
+      "加强高处作业安全培训"
+    ]
+  }
+}

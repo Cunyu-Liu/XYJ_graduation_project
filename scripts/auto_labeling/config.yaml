@@ -41,7 +41,7 @@ input:
   image_dir: "./data/raw/unlabeled"
   image_extensions: [".jpg", ".jpeg", ".png", ".bmp"]
   batch_size: 1
-  max_images: 2
+  max_images: 20
 
 # 输出配置
 output:
@@ -89,7 +89,6 @@ prompt:
     1. helmet（安全帽）：
        - 只标注戴在头上的硬质头盔
        - 边界框必须紧密贴合头盔外轮廓
-       - 示例：如果头盔在图片左上角附近，坐标可能是 [100, 150, 160, 210]
     
     2. person（人员）：
        - 标注整个人的轮廓
@@ -109,8 +108,6 @@ prompt:
     - 识别危险源（临边、洞口、脚手架等）
     
     步骤2：规范符合性检查
-    - 依据JGJ 80-2016《建筑施工高处作业安全技术规范》
-    - 依据JGJ 59-2011《建筑施工安全检查标准》
     - 检查：高处作业人员是否正确佩戴安全帽和安全带？
     - 检查：临边作业是否有防护栏杆？
     - 检查：脚手架搭设是否符合规范？
@@ -137,7 +134,7 @@ prompt:
         }},
         {{
           "category": "person", 
-          "bbox": [250, 300, 400, 750],
+          "bbox": [250, 300, 400, 550],
           "confidence": 0.92
         }}
       ],
@@ -157,7 +154,7 @@ prompt:
           }}
         ],
         "risk_level": "高",
-        "violated_regulations": ["JGJ_80_2016_4.1.1", "JGJ_59_2011_3.2.1"],
+        "violated_regulations": [],
         "rectification_suggestions": [
           "立即要求工人A正确佩戴安全带",
           "加强高处作业安全培训"
@@ -166,8 +163,9 @@ prompt:
     }}
     
     注意：
-    1. bbox 中的数字必须是基于原图 {img_width}x{img_height} 的绝对像素坐标
-    2. safety_analysis 必须包含所有字段，如果没有隐患则填写空列表或默认值
+    x1, x2 必须在 0 到 {img_width} 之间
+    y1, y2 必须在 0 到 {img_height} 之间
+    safety_analysis 必须包含所有字段，如果没有隐患则填写空列表或默认值
 
 # 后处理配置
 post_process:

@@ -1,0 +1,64 @@
+图片: IMG_10005_jpg.rf.6e5deb69c7d1db6972a3c7a4b81787cb.jpg
+图片尺寸: 640x640
+提取的数字(前30): [287.0, 500.0, 640.0, 640.0, 0.98, 305.0, 464.0, 457.0, 862.0, 0.95, 442.0, 470.0, 526.0, 740.0, 0.93, 375.0, 464.0, 412.0, 498.0, 0.97, 457.0, 470.0, 492.0, 506.0, 0.96, 445.0, 525.0, 520.0, 605.0, 0.88]
+最大数字: 862.0
+警告: 所有坐标<=1000，可能是0-1000归一化格式!
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "mewp",
+      "bbox": [287, 500, 640, 640],
+      "confidence": 0.98
+    },
+    {
+      "category": "person",
+      "bbox": [305, 464, 457, 862],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [442, 470, 526, 740],
+      "confidence": 0.93
+    },
+    {
+      "category": "helmet",
+      "bbox": [375, 464, 412, 498],
+      "confidence": 0.97
+    },
+    {
+      "category": "helmet",
+      "bbox": [457, 470, 492, 506],
+      "confidence": 0.96
+    },
+    {
+      "category": "harness",
+      "bbox": [445, 525, 520, 605],
+      "confidence": 0.88
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "高空作业平台作业",
+    "person_count": 2,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.5,
+      "issues": ["工人1未佩戴安全带"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人1在高空作业平台作业未系安全带",
+        "severity": "高"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": [],
+    "rectification_suggestions": [
+      "立即要求工人1正确佩戴全身式安全带并确保卡扣牢固",
+      "对作业人员进行高处作业安全规范专项培训"
+    ]
+  }
+}

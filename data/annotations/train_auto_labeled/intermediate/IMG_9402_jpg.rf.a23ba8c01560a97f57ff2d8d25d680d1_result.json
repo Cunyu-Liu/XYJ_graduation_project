@@ -2,49 +2,29 @@
   "image_name": "IMG_9402_jpg.rf.a23ba8c01560a97f57ff2d8d25d680d1.jpg",
   "width": 640,
   "height": 640,
-  "annotations": [
-    {
-      "category": "scaffolding",
-      "bbox": [
-        0.0,
-        0.0,
-        409.6,
-        409.6
-      ],
-      "confidence": 0.98,
-      "category_id": 4,
-      "attributes": null
-    }
-  ],
+  "annotations": [],
   "safety_analysis": {
     "scene_type": "脚手架搭设作业",
     "person_count": 0,
     "risk_level": "高",
     "ppe_compliance": {
-      "helmet_wearing_rate": 0,
-      "harness_wearing_rate": 0,
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 1.0,
       "issues": []
     },
     "identified_hazards": [
       {
-        "type": "结构隐患",
-        "description": "脚手架节点连接不牢固，部分扣件缺失或未拧紧",
-        "severity": "高"
-      },
-      {
         "type": "坠落风险",
-        "description": "作业层临边未设置防护栏杆及挡脚板",
+        "description": "脚手架作业平台边缘未设置防护栏杆",
         "severity": "高"
       }
     ],
     "violated_regulations": [
-      "JGJ_80_2016_4.1.3",
-      "JGJ_59_2011_3.2.1"
+      "《建筑施工高处作业安全技术规范》(JGJ 80-2016) 第4.1.1条：高处作业平台周边应设置防护栏杆"
     ],
     "rectification_suggestions": [
-      "立即停工检查脚手架节点连接，补充缺失扣件并紧固",
-      "在所有作业层临边加装1.2m高防护栏杆及180mm挡脚板",
-      "重新组织脚手架搭设验收，确保符合规范要求后方可复工"
+      "立即在脚手架作业平台边缘安装符合规范的防护栏杆",
+      "检查脚手架连墙件设置及结构稳定性，确保符合搭设规范"
     ]
   }
 }

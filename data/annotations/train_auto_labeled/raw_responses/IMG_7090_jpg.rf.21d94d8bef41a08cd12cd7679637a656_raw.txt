@@ -1,0 +1,59 @@
+图片: IMG_7090_jpg.rf.21d94d8bef41a08cd12cd7679637a656.jpg
+图片尺寸: 640x640
+提取的数字(前30): [480.0, 240.0, 540.0, 300.0, 0.98, 420.0, 240.0, 600.0, 640.0, 0.95, 450.0, 350.0, 550.0, 500.0, 0.85, 150.0, 0.0, 450.0, 640.0, 0.97, 1.0, 1.0, 0.0, 80.0, 2016.0, 4.1, 1.0, 59.0, 2011.0, 3.2]
+最大数字: 2016.0
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "helmet",
+      "bbox": [480, 240, 540, 300],
+      "confidence": 0.98
+    },
+    {
+      "category": "person",
+      "bbox": [420, 240, 600, 640],
+      "confidence": 0.95
+    },
+    {
+      "category": "harness",
+      "bbox": [450, 350, 550, 500],
+      "confidence": 0.85
+    },
+    {
+      "category": "scaffolding",
+      "bbox": [150, 0, 450, 640],
+      "confidence": 0.97
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "脚手架搭设作业",
+    "person_count": 1,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.0,
+      "issues": ["工人未正确系挂安全带（安全绳未连接固定点）"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人在脚手架临边作业未系挂安全带，且未设置防护栏杆",
+        "severity": "高"
+      },
+      {
+        "type": "物体打击风险",
+        "description": "脚手架未设置密目网或挡脚板，存在工具坠落隐患",
+        "severity": "中"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": ["JGJ_80_2016_4.1.1", "JGJ_59_2011_3.2.1"],
+    "rectification_suggestions": [
+      "立即停止作业并要求工人正确系挂安全带至可靠固定点",
+      "在脚手架临边加装1.2m高防护栏杆及挡脚板",
+      "全面检查脚手架防护设施并组织专项安全培训"
+    ]
+  }
+}

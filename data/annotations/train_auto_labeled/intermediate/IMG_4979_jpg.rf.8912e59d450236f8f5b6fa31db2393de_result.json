@@ -1,0 +1,115 @@
+{
+  "image_name": "IMG_4979_jpg.rf.8912e59d450236f8f5b6fa31db2393de.jpg",
+  "width": 640,
+  "height": 640,
+  "annotations": [
+    {
+      "category": "person",
+      "bbox": [
+        74.88,
+        131.84,
+        348.8,
+        408.32
+      ],
+      "confidence": 0.92,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        304.0,
+        131.84,
+        408.32,
+        408.32
+      ],
+      "confidence": 0.92,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "harness",
+      "bbox": [
+        250,
+        350,
+        400,
+        500
+      ],
+      "confidence": 0.85,
+      "category_id": 2,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        115,
+        12,
+        262,
+        148
+      ],
+      "confidence": 0.95,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        304.0,
+        6.4,
+        398.08,
+        92.8
+      ],
+      "confidence": 0.95,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        120,
+        208,
+        267,
+        356
+      ],
+      "confidence": 0.95,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        305.92,
+        131.84,
+        400.0,
+        225.92000000000002
+      ],
+      "confidence": 0.95,
+      "category_id": 3,
+      "attributes": null
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "脚手架搭设作业",
+    "person_count": 2,
+    "risk_level": "高",
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.5,
+      "issues": [
+        "工人B未佩戴安全带"
+      ]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人B在脚手架上作业未系安全带",
+        "severity": "高"
+      }
+    ],
+    "violated_regulations": [],
+    "rectification_suggestions": [
+      "立即要求工人B正确佩戴安全带",
+      "加强高处作业安全培训"
+    ]
+  }
+}

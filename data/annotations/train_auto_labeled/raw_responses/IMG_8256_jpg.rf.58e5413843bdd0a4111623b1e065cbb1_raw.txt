@@ -1,0 +1,55 @@
+图片: IMG_8256_jpg.rf.58e5413843bdd0a4111623b1e065cbb1.jpg
+图片尺寸: 640x640
+提取的数字(前30): [562.0, 323.0, 639.0, 448.0, 0.95, 350.0, 300.0, 638.0, 637.0, 0.92, 450.0, 500.0, 600.0, 600.0, 0.88, 0.0, 42.0, 640.0, 640.0, 0.9, 1.0, 1.0, 1.0]
+最大数字: 640.0
+警告: 所有坐标<=1000，可能是0-1000归一化格式!
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "helmet",
+      "bbox": [562, 323, 639, 448],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [350, 300, 638, 637],
+      "confidence": 0.92
+    },
+    {
+      "category": "harness",
+      "bbox": [450, 500, 600, 600],
+      "confidence": 0.88
+    },
+    {
+      "category": "scaffolding",
+      "bbox": [0, 42, 640, 640],
+      "confidence": 0.90
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "脚手架作业",
+    "person_count": 1,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 1.0,
+      "issues": ["安全带未系挂至固定锚点"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人在脚手架临边作业，安全带未连接至可靠固定点，存在高处坠落隐患",
+        "severity": "高"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": [],
+    "rectification_suggestions": [
+      "立即要求工人将安全带系挂至脚手架固定锚点",
+      "检查并确保安全带卡扣正确锁闭",
+      "加强高处作业安全操作规程培训"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "image_name": "IMG_2473_jpg.rf.5ea7727e0d6e9ba54e9a4c7ca58cbd6e.jpg",
+  "width": 640,
+  "height": 640,
+  "annotations": [
+    {
+      "category": "person",
+      "bbox": [
+        182.4,
+        214.4,
+        377.6,
+        409.6
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        51.2,
+        201.6,
+        192.0,
+        409.6
+      ],
+      "confidence": 0.92,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        368.0,
+        265.6,
+        409.6,
+        409.6
+      ],
+      "confidence": 0.91,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        140.8,
+        233.6,
+        185.6,
+        409.6
+      ],
+      "confidence": 0.9,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        433,
+        335,
+        535,
+        395
+      ],
+      "confidence": 0.96,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        125,
+        317,
+        205,
+        375
+      ],
+      "confidence": 0.95,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        401.28000000000003,
+        265.6,
+        436.48,
+        294.40000000000003
+      ],
+      "confidence": 0.94,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        244,
+        365,
+        275,
+        400
+      ],
+      "confidence": 0.93,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "scaffolding",
+      "bbox": [
+        0,
+        0,
+        150,
+        200
+      ],
+      "confidence": 0.85,
+      "category_id": 4,
+      "attributes": null
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "高处临边作业",
+    "person_count": 4,
+    "risk_level": "高",
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.0,
+      "issues": [
+        "所有人员未佩戴安全带"
+      ]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "所有高处作业人员未佩戴安全带，临边防护依赖围墙但未确认高度合规性",
+        "severity": "高"
+      }
+    ],
+    "violated_regulations": [
+      "《建筑施工高处作业安全技术规范》JGJ80-2016 第3.0.5条：高处作业人员必须正确佩戴安全帽和安全带"
+    ],
+    "rectification_suggestions": [
+      "立即停止作业，要求所有人员正确佩戴全身式安全带并检查卡扣有效性",
+      "测量临边防护栏杆高度（应≥1.2m）并补充缺失防护措施",
+      "开展高处作业专项安全交底，重点培训安全带正确使用方法"
+    ]
+  }
+}

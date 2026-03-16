@@ -1,0 +1,59 @@
+图片: IMG_3902_jpg.rf.0f9b0dd0b5829c72f3058f84d99c1cf2.jpg
+图片尺寸: 640x640
+提取的数字(前30): [580.0, 435.0, 640.0, 490.0, 0.95, 550.0, 390.0, 640.0, 450.0, 0.95, 285.0, 440.0, 450.0, 635.0, 0.92, 425.0, 435.0, 640.0, 635.0, 0.92, 500.0, 390.0, 640.0, 640.0, 0.92, 3.0, 0.67, 0.0, 1.0, 1.0]
+最大数字: 640.0
+警告: 所有坐标<=1000，可能是0-1000归一化格式!
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "helmet",
+      "bbox": [580, 435, 640, 490],
+      "confidence": 0.95
+    },
+    {
+      "category": "helmet",
+      "bbox": [550, 390, 640, 450],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [285, 440, 450, 635],
+      "confidence": 0.92
+    },
+    {
+      "category": "person",
+      "bbox": [425, 435, 640, 635],
+      "confidence": 0.92
+    },
+    {
+      "category": "person",
+      "bbox": [500, 390, 640, 640],
+      "confidence": 0.92
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "施工现场安全检查",
+    "person_count": 3,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 0.67,
+      "harness_wearing_rate": 0.0,
+      "issues": ["工人1未佩戴安全帽"]
+    },
+    "identified_hazards": [
+      {
+        "type": "物体打击风险",
+        "description": "工人1未佩戴安全帽，存在物体打击风险",
+        "severity": "中"
+      }
+    ],
+    "risk_level": "中",
+    "violated_regulations": ["JGJ_80_2016_3.0.5"],
+    "rectification_suggestions": [
+      "立即要求工人1佩戴安全帽",
+      "加强安全帽佩戴的日常检查与监督"
+    ]
+  }
+}

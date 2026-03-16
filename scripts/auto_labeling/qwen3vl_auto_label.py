@@ -254,56 +254,78 @@ class Qwen3VLAnnotator:
     
     def _convert_bbox(self, bbox: List[float], img_width: int, img_height: int) -> List[float]:
         """
-        将模型返回的bbox转换为原图坐标 - 专门修复640×640等小图的坐标误判
-        
-        Qwen3-VL 内部使用 1000×1000 虚拟画布，无论原图尺寸如何！
-        这意味着即使原图是640×640，模型返回的坐标也是基于1000的。
+        智能坐标转换：基于坐标分布统计判断格式，而非单一最大值
         """
         if not bbox or len(bbox) != 4:
             return [0, 0, 0, 0]
         
         x1, y1, x2, y2 = bbox
         original = [x1, y1, x2, y2]
-        max_coord = max(abs(v) for v in bbox)
         
-        self.logger.info(f"    [坐标转换] 原始bbox={original}, max_coord={max_coord}, 图片={img_width}x{img_height}")
+        # 先提取这一批所有坐标值的统计特征（从原始字符串分析，但这里只能用当前bbox）
+        # 我们分析当前bbox内的相对关系
+        coords = [x1, y1, x2, y2]
+        max_coord = max(abs(v) for v in coords)
+        min_coord = min(abs(v) for v in coords)
+        avg_coord = sum(abs(v) for v in coords) / 4
         
-        # 策略1：明显的0-1归一化
+        self.logger.info(f"    [坐标转换] 原始bbox={original}, 范围[{min_coord:.1f}-{max_coord:.1f}], 图片={img_width}x{img_height}")
+        
+        # 策略1：明显的0-1归一化（所有值都<1）
         if max_coord <= 1.0:
             result = [x1 * img_width, y1 * img_height, x2 * img_width, y2 * img_height]
             self.logger.info(f"    [坐标转换] 0-1归一化 -> 绝对坐标: {[round(v,1) for v in result]}")
             return result
         
-        # 策略2：Qwen3-VL的0-1000归一化（关键修复！）
-        # 如果坐标在10-1000之间，就是基于1000的归一化坐标
-        # 这是Qwen3-VL的标准输出格式，无论原图尺寸如何！
-        if 10 <= max_coord <= 1000:
+        # 策略2：智能判断是绝对坐标还是0-1000归一化
+        max_img = max(img_width, img_height)
+        
+        # 指标A：坐标是否在图片尺寸附近（绝对坐标的特征）
+        # 如果80%的坐标在图片尺寸的0.1-1.5倍范围内，认为是绝对坐标
+        in_image_range = sum(1 for c in coords if max_img * 0.05 < c <= max_img * 1.5)
+        ratio_in_range = in_image_range / 4
+        
+        # 指标B：坐标是否在100-1000范围内且与图片尺寸无关（0-1000归一化的特征）
+        # 如果坐标在100-1000之间，但明显大于图片尺寸（>0.8*max_img），则可能是0-1000
+        in_1000_range = all(10 <= c <= 1000 for c in coords)
+        significantly_larger = min_coord > max_img * 0.6  # 最小坐标都大于图片60%
+        
+        # 指标C：检查是否可能是0-1000（典型值如>700对于640图来说不合理作为绝对坐标）
+        likely_1000_normalized = (
+            in_1000_range and 
+            (max_coord > max_img * 0.9 or significantly_larger) and
+            avg_coord > 200  # 平均值不能太小，避免小图的绝对坐标误判
+        )
+        
+        self.logger.debug(f"    [坐标分析] 在图范围内比例: {ratio_in_range:.0%}, "
+                        f"疑似0-1000: {likely_1000_normalized}, "
+                        f"最小/最大: {min_coord:.1f}/{max_coord:.1f}")
+        
+        # 决策：优先判断为绝对坐标（如果大部分值在合理范围内）
+        if ratio_in_range >= 0.75 and not likely_1000_normalized:
+            self.logger.info(f"    [坐标转换] 识别为绝对像素坐标(分布匹配0-{max_img})，直接使用")
+            return original
+        
+        # 决策：0-1000归一化（只有当坐标明显大于图片尺寸或呈现100-1000分布）
+        if likely_1000_normalized or (in_1000_range and max_coord > 800 and max_img <= 640):
             scale_x = img_width / 1000.0
             scale_y = img_height / 1000.0
             result = [x1 * scale_x, y1 * scale_y, x2 * scale_x, y2 * scale_y]
-            self.logger.info(f"    [坐标转换] 0-1000归一化(基于1000x1000画布) -> 绝对坐标: {[round(v,1) for v in result]}")
+            self.logger.info(f"    [坐标转换] 0-1000归一化(统计判断) -> 绝对坐标: {[round(v,1) for v in result]}")
             return result
         
-        # 策略3：绝对坐标（数值<=图片尺寸×1.1，允许小量出界）
-        if max_coord <= max(img_width, img_height) * 1.1:
-            self.logger.info(f"    [坐标转换] 识别为绝对像素坐标: {original}")
-            return original
+        # 策略3：处理异常值（如2016这种噪声）
+        # 如果最大值异常大但其他值正常，可能是混合噪声，尝试修复
+        if max_coord > max_img * 2 and min_coord < max_img * 1.2:
+            # 过滤掉明显异常的坐标，用中位数或图片尺寸裁剪
+            self.logger.warning(f"    [坐标转换] 检测到异常大值{max_coord:.1f}，尝试修复")
+            # 裁剪到合理范围
+            clamped = [min(c, max_img * 1.2) for c in coords]
+            return clamped
         
-        # 策略4：其他模型尺寸（如1024, 2048）
-        if max_coord > 1000:
-            for size in [1024, 1280, 2048]:
-                if max_coord <= size * 1.1:
-                    scale_x = img_width / size
-                    scale_y = img_height / size
-                    result = [x1 * scale_x, y1 * scale_y, x2 * scale_x, y2 * scale_y]
-                    self.logger.info(f"    [坐标转换] 模型尺寸{size} -> 绝对坐标: {[round(v,1) for v in result]}")
-                    return result
-        
-        # 兜底：假设是0-1000归一化（最可能的情况）
-        self.logger.warning(f"    [坐标转换] 无法识别格式，假设为0-1000归一化")
-        scale_x = img_width / 1000.0
-        scale_y = img_height / 1000.0
-        return [x1 * scale_x, y1 * img_height / 1000.0, x2 * scale_x, y2 * scale_y]
+        # 兜底：优先认为是绝对坐标（对于640图，0-640是最可能的）
+        self.logger.info(f"    [坐标转换] 默认作为绝对坐标处理")
+        return original
     
     def call_qwen3vl(self, image_path: Path) -> tuple[List[Annotation], str, Optional[SafetyAnalysis]]:
         """

@@ -1,0 +1,49 @@
+图片: IMG_12752_jpg.rf.6500f8597e625a5daa1a49a068ff307d.jpg
+图片尺寸: 640x640
+提取的数字(前30): [320.0, 10.0, 630.0, 500.0, 0.95, 85.0, 0.0, 620.0, 635.0, 0.92, 1.0, 0.0, 1.0, 80.0, 2016.0, 4.1, 1.0, 59.0, 2011.0, 3.2, 1.0]
+最大数字: 2016.0
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "harness",
+      "bbox": [320, 10, 630, 500],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [85, 0, 620, 635],
+      "confidence": 0.92
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "屋顶临边作业",
+    "person_count": 1,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 0.0,
+      "harness_wearing_rate": 1.0,
+      "issues": ["未佩戴安全帽"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "屋顶临边无防护栏杆，作业人员处于高处坠落危险环境",
+        "severity": "高"
+      },
+      {
+        "type": "物体打击风险",
+        "description": "未佩戴安全帽，头部缺乏防护，易受落物伤害",
+        "severity": "中"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": ["JGJ_80_2016_4.1.1", "JGJ_59_2011_3.2.1"],
+    "rectification_suggestions": [
+      "立即要求作业人员佩戴合格安全帽",
+      "在屋顶边缘设置符合规范的防护栏杆",
+      "检查安全带锚固点有效性，确保可靠连接"
+    ]
+  }
+}

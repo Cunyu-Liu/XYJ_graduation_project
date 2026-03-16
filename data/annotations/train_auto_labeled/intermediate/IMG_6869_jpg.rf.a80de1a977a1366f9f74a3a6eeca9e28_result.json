@@ -1,0 +1,196 @@
+{
+  "image_name": "IMG_6869_jpg.rf.a80de1a977a1366f9f74a3a6eeca9e28.jpg",
+  "width": 640,
+  "height": 640,
+  "annotations": [
+    {
+      "category": "person",
+      "bbox": [
+        281,
+        321,
+        448,
+        640
+      ],
+      "confidence": 0.98,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        53,
+        364,
+        229,
+        640
+      ],
+      "confidence": 0.97,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        182,
+        409,
+        268,
+        640
+      ],
+      "confidence": 0.96,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        428,
+        364,
+        542,
+        640
+      ],
+      "confidence": 0.94,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        596,
+        401,
+        640,
+        640
+      ],
+      "confidence": 0.92,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        468.48,
+        260.48,
+        515.84,
+        409.6
+      ],
+      "confidence": 0.91,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        371,
+        357,
+        428,
+        406
+      ],
+      "confidence": 0.96,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        640,
+        381,
+        650,
+        428
+      ],
+      "confidence": 0.96,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        112,
+        367,
+        195,
+        428
+      ],
+      "confidence": 0.95,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        200,
+        410,
+        246,
+        446
+      ],
+      "confidence": 0.94,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        251,
+        384,
+        295,
+        423
+      ],
+      "confidence": 0.93,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        531.84,
+        257.92,
+        553.6,
+        277.76
+      ],
+      "confidence": 0.91,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "scaffolding",
+      "bbox": [
+        285,
+        0,
+        639,
+        498
+      ],
+      "confidence": 0.99,
+      "category_id": 4,
+      "attributes": null
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "脚手架搭设作业现场",
+    "person_count": 12,
+    "risk_level": "高",
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.0,
+      "issues": [
+        "所有人员未佩戴安全带"
+      ]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "脚手架作业区域未配备安全带，人员进入高处作业时存在坠落隐患",
+        "severity": "高"
+      },
+      {
+        "type": "防护缺失",
+        "description": "脚手架临边防护栏杆未完全覆盖，存在临边坠落风险",
+        "severity": "中"
+      }
+    ],
+    "violated_regulations": [
+      "JGJ_80_2016_4.1.1",
+      "JGJ_59_2011_3.2.1"
+    ],
+    "rectification_suggestions": [
+      "立即为所有高处作业人员配备并强制使用全身式安全带",
+      "检查并完善脚手架临边防护栏杆，确保高度符合规范要求",
+      "加强现场安全培训，重点强调高处作业PPE使用规范"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+图片: IMG_2473_jpg.rf.5ea7727e0d6e9ba54e9a4c7ca58cbd6e.jpg
+图片尺寸: 640x640
+提取的数字(前30): [125.0, 317.0, 205.0, 375.0, 0.95, 433.0, 335.0, 535.0, 395.0, 0.96, 627.0, 415.0, 682.0, 460.0, 0.94, 244.0, 365.0, 275.0, 400.0, 0.93, 80.0, 315.0, 300.0, 640.0, 0.92, 285.0, 335.0, 590.0, 640.0, 0.95]
+最大数字: 682.0
+警告: 所有坐标<=1000，可能是0-1000归一化格式!
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "helmet",
+      "bbox": [125, 317, 205, 375],
+      "confidence": 0.95
+    },
+    {
+      "category": "helmet",
+      "bbox": [433, 335, 535, 395],
+      "confidence": 0.96
+    },
+    {
+      "category": "helmet",
+      "bbox": [627, 415, 682, 460],
+      "confidence": 0.94
+    },
+    {
+      "category": "helmet",
+      "bbox": [244, 365, 275, 400],
+      "confidence": 0.93
+    },
+    {
+      "category": "person",
+      "bbox": [80, 315, 300, 640],
+      "confidence": 0.92
+    },
+    {
+      "category": "person",
+      "bbox": [285, 335, 590, 640],
+      "confidence": 0.95
+    },
+    {
+      "category": "person",
+      "bbox": [575, 415, 640, 640],
+      "confidence": 0.91
+    },
+    {
+      "category": "person",
+      "bbox": [220, 365, 290, 640],
+      "confidence": 0.90
+    },
+    {
+      "category": "scaffolding",
+      "bbox": [0, 0, 150, 200],
+      "confidence": 0.85
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "高处临边作业",
+    "person_count": 4,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.0,
+      "issues": ["所有人员未佩戴安全带"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "所有高处作业人员未佩戴安全带，临边防护依赖围墙但未确认高度合规性",
+        "severity": "高"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": ["《建筑施工高处作业安全技术规范》JGJ80-2016 第3.0.5条：高处作业人员必须正确佩戴安全帽和安全带"],
+    "rectification_suggestions": [
+      "立即停止作业，要求所有人员正确佩戴全身式安全带并检查卡扣有效性",
+      "测量临边防护栏杆高度（应≥1.2m）并补充缺失防护措施",
+      "开展高处作业专项安全交底，重点培训安全带正确使用方法"
+    ]
+  }
+}

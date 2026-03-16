@@ -1,0 +1,84 @@
+{
+  "image_name": "IMG_2169_jpg.rf.65e22e14569b206beba0778bca9dede9.jpg",
+  "width": 640,
+  "height": 640,
+  "annotations": [
+    {
+      "category": "person",
+      "bbox": [
+        0,
+        179,
+        400,
+        640
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        232.96,
+        143.36,
+        595.2,
+        638.72
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        0,
+        191,
+        75,
+        475
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        550,
+        311,
+        640,
+        640
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "现场安全检查",
+    "person_count": 6,
+    "risk_level": "高",
+    "ppe_compliance": {
+      "helmet_wearing_rate": 0.0,
+      "harness_wearing_rate": 0.0,
+      "issues": [
+        "所有6名人员均未佩戴安全帽",
+        "所有人员未穿戴安全带"
+      ]
+    },
+    "identified_hazards": [
+      {
+        "type": "物体打击风险",
+        "description": "现场人员未佩戴安全帽，存在头部被高处坠落物体打击的严重风险",
+        "severity": "高"
+      }
+    ],
+    "violated_regulations": [
+      "JGJ_80_2016_4.1.1",
+      "JGJ_59_2011_3.2.1"
+    ],
+    "rectification_suggestions": [
+      "立即要求所有进入现场人员正确佩戴符合标准的安全帽",
+      "开展专项安全培训，强调安全帽在高处作业区域的强制佩戴要求",
+      "设置现场安全监督员，对PPE佩戴情况进行实时检查"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "image_name": "IMG_10005_jpg.rf.6e5deb69c7d1db6972a3c7a4b81787cb.jpg",
+  "width": 640,
+  "height": 640,
+  "annotations": [
+    {
+      "category": "mewp",
+      "bbox": [
+        183.68,
+        320.0,
+        409.6,
+        409.6
+      ],
+      "confidence": 0.98,
+      "category_id": 0,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        195.20000000000002,
+        296.96,
+        292.48,
+        551.6800000000001
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        282.88,
+        300.8,
+        336.64,
+        473.6
+      ],
+      "confidence": 0.93,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "harness",
+      "bbox": [
+        284.8,
+        336.0,
+        332.8,
+        387.2
+      ],
+      "confidence": 0.88,
+      "category_id": 2,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        375,
+        464,
+        412,
+        498
+      ],
+      "confidence": 0.97,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        292.48,
+        300.8,
+        314.88,
+        323.84000000000003
+      ],
+      "confidence": 0.96,
+      "category_id": 3,
+      "attributes": null
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "高空作业平台作业",
+    "person_count": 2,
+    "risk_level": "高",
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.5,
+      "issues": [
+        "工人1未佩戴安全带"
+      ]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人1在高空作业平台作业未系安全带",
+        "severity": "高"
+      }
+    ],
+    "violated_regulations": [],
+    "rectification_suggestions": [
+      "立即要求工人1正确佩戴全身式安全带并确保卡扣牢固",
+      "对作业人员进行高处作业安全规范专项培训"
+    ]
+  }
+}

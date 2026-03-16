@@ -1,0 +1,203 @@
+{
+  "image_name": "IMG_2028_jpg.rf.a560d6921cee90cd9292c838df9de67c.jpg",
+  "width": 640,
+  "height": 640,
+  "annotations": [
+    {
+      "category": "person",
+      "bbox": [
+        521.6,
+        236.8,
+        622.72,
+        552.96
+      ],
+      "confidence": 0.94,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        327.68,
+        275.84000000000003,
+        372.48,
+        464.0
+      ],
+      "confidence": 0.93,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        11.52,
+        347.52,
+        92.8,
+        436.48
+      ],
+      "confidence": 0.92,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        234.88,
+        288.64,
+        276.48,
+        464.0
+      ],
+      "confidence": 0.91,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        407.68,
+        259.84000000000003,
+        496.0,
+        492.8
+      ],
+      "confidence": 0.91,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        134.4,
+        362.88,
+        195.84,
+        471.68
+      ],
+      "confidence": 0.9,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        142.72,
+        362.88,
+        165.76,
+        384.64
+      ],
+      "confidence": 0.98,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        528.64,
+        237.44,
+        573.44,
+        270.72
+      ],
+      "confidence": 0.98,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        70,
+        543,
+        107,
+        576
+      ],
+      "confidence": 0.97,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        392.96000000000004,
+        259.84000000000003,
+        417.92,
+        282.88
+      ],
+      "confidence": 0.97,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        331,
+        521,
+        365,
+        556
+      ],
+      "confidence": 0.96,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        273.92,
+        304.64,
+        295.68,
+        325.76
+      ],
+      "confidence": 0.94,
+      "category_id": 3,
+      "attributes": null
+    },
+    {
+      "category": "helmet",
+      "bbox": [
+        320.0,
+        343.68,
+        341.76,
+        364.8
+      ],
+      "confidence": 0.93,
+      "category_id": 3,
+      "attributes": null
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "脚手架高处作业",
+    "person_count": 12,
+    "risk_level": "高",
+    "ppe_compliance": {
+      "helmet_wearing_rate": 1.0,
+      "harness_wearing_rate": 0.17,
+      "issues": [
+        "12名工人中仅2人佩戴安全带",
+        "安全带使用率严重不足"
+      ]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "脚手架上存在未防护的洞口，工人在洞口边缘作业且未系安全带",
+        "severity": "高"
+      },
+      {
+        "type": "坠落风险",
+        "description": "临边作业区域防护栏杆缺失或未有效固定",
+        "severity": "高"
+      },
+      {
+        "type": "物体打击风险",
+        "description": "脚手架上材料堆放杂乱，存在高空坠物隐患",
+        "severity": "中"
+      }
+    ],
+    "violated_regulations": [
+      "《建筑施工高处作业安全技术规范》JGJ 80-2016 第3.0.5条：高处作业必须佩戴安全带",
+      "《建筑施工安全检查标准》JGJ 59-2011 第3.14.3条：洞口必须设置防护盖板或栏杆"
+    ],
+    "rectification_suggestions": [
+      "立即停止高处作业，为所有人员配备并强制使用全身式安全带",
+      "对洞口加装标准化防护盖板或固定式防护栏杆",
+      "清理脚手架上杂物，规范材料堆放，设置防坠落网",
+      "开展专项安全培训，重点强化安全带正确使用和临边防护意识"
+    ]
+  }
+}

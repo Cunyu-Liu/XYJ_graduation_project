@@ -55,8 +55,7 @@ cp your_images/*.jpg data/raw/unlabeled/
 
 # 步骤1: 自动标注（Qwen3-VL-235B）
 bash scripts/data/auto_label.sh \
-    --input_dir data/raw/unlabeled \
-    --limit 10 \
+    --limit 2 \
     --conf_threshold 0.85
 
 # 步骤2: 构建知识库（RAG检索用）

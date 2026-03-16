@@ -1,0 +1,44 @@
+图片: IMG_1127_jpg.rf.d9d7e8cd441e482248b6c1ba835495a1.jpg
+图片尺寸: 640x640
+提取的数字(前30): [390.0, 130.0, 610.0, 590.0, 0.95, 350.0, 420.0, 620.0, 640.0, 0.95, 1.0, 0.0, 0.0, 80.0, 2016.0, 4.1, 1.0, 59.0, 2011.0, 3.2, 1.0]
+最大数字: 2016.0
+
+============================================================
+原始响应:
+{
+  "annotations": [
+    {
+      "category": "person",
+      "bbox": [390, 130, 610, 590],
+      "confidence": 0.95
+    },
+    {
+      "category": "ladder",
+      "bbox": [350, 420, 620, 640],
+      "confidence": 0.95
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "梯子作业",
+    "person_count": 1,
+    "ppe_compliance": {
+      "helmet_wearing_rate": 0.0,
+      "harness_wearing_rate": 0.0,
+      "issues": ["工人未佩戴安全帽", "工人未佩戴安全带"]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人在梯子上作业未系安全带，且梯子未固定，存在高空坠落风险",
+        "severity": "高"
+      }
+    ],
+    "risk_level": "高",
+    "violated_regulations": ["JGJ_80_2016_4.1.1", "JGJ_59_2011_3.2.1"],
+    "rectification_suggestions": [
+      "立即停止作业，要求工人正确佩戴安全帽和全身式安全带",
+      "更换为符合规范的高空作业平台（如mewp）替代梯子",
+      "对作业人员进行高处作业安全专项培训"
+    ]
+  }
+}
