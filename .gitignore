@@ -126,3 +126,6 @@ tmp/
 temp/
 *.tmp
 *.temp
+node_modules/
+.cache/
+*.pack
