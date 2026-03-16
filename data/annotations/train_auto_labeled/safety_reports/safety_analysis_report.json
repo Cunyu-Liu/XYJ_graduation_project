@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-03-16T15:46:41.629400",
+  "total_images_analyzed": 2,
+  "risk_distribution": {
+    "高": 2
+  },
+  "total_hazards_identified": 3,
+  "common_violations": [
+    "JGJ_80_2016_3.0.5",
+    "JGJ_80_2016_4.1.3",
+    "JGJ_80_2016_5.2.1",
+    "JGJ_59_2011_3.2.1"
+  ],
+  "image_analyses": {
+    "IMG_9402_jpg.rf.a23ba8c01560a97f57ff2d8d25d680d1.jpg": {
+      "scene_type": "脚手架搭设作业",
+      "person_count": 0,
+      "risk_level": "高",
+      "ppe_compliance": {
+        "helmet_wearing_rate": 0,
+        "harness_wearing_rate": 0,
+        "issues": []
+      },
+      "identified_hazards": [
+        {
+          "type": "结构隐患",
+          "description": "脚手架节点连接不牢固，部分扣件缺失或未拧紧",
+          "severity": "高"
+        },
+        {
+          "type": "坠落风险",
+          "description": "作业层临边未设置防护栏杆及挡脚板",
+          "severity": "高"
+        }
+      ],
+      "violated_regulations": [
+        "JGJ_80_2016_4.1.3",
+        "JGJ_59_2011_3.2.1"
+      ],
+      "rectification_suggestions": [
+        "立即停工检查脚手架节点连接，补充缺失扣件并紧固",
+        "在所有作业层临边加装1.2m高防护栏杆及180mm挡脚板",
+        "重新组织脚手架搭设验收，确保符合规范要求后方可复工"
+      ]
+    },
+    "IMG_20_jpg.rf.67629d4a1350ac003f71c80a23eed044.jpg": {
+      "scene_type": "梯子高处作业",
+      "person_count": 2,
+      "risk_level": "高",
+      "ppe_compliance": {
+        "helmet_wearing_rate": 0.0,
+        "harness_wearing_rate": 0.0,
+        "issues": [
+          "工人A未佩戴安全帽",
+          "工人A未系安全带"
+        ]
+      },
+      "identified_hazards": [
+        {
+          "type": "坠落风险",
+          "description": "工人A在梯子上作业未佩戴安全帽和安全带，且梯子无防滑措施",
+          "severity": "高"
+        }
+      ],
+      "violated_regulations": [
+        "JGJ_80_2016_3.0.5",
+        "JGJ_80_2016_5.2.1",
+        "JGJ_59_2011_3.2.1"
+      ],
+      "rectification_suggestions": [
+        "立即停止作业，要求工人A正确佩戴安全帽和全身式安全带",
+        "检查梯子稳定性，确保底部防滑并设置专人扶持",
+        "对作业人员进行高处作业安全规范专项培训"
+      ]
+    }
+  }
+}

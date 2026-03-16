@@ -1,0 +1,108 @@
+# Full Model Configuration
+# Complete framework with distillation + RAG + spatial risk fusion
+
+defaults:
+  - ../config
+
+# Experiment metadata
+experiment_name: "full_model"
+description: "Complete Construction Safety VLM with all components"
+seed: 42
+
+# Model configuration
+model:
+  name: "ConstructionSafetyVLM"
+  
+  # GNN configuration
+  node_dim: 128
+  edge_dim: 3
+  hidden_dim: 256
+  output_dim: 5
+  num_layers: 4
+  dropout: 0.3
+  pooling: "mean"
+  
+  # VLM configuration
+  vlm:
+    student_model: "Qwen/Qwen-VL-Chat-8B"
+    teacher_model: "Qwen/Qwen-VL-Chat-30B"
+    use_distillation: true
+    distillation_config:
+      temperature: 4.0
+      alpha: 0.4  # Response distillation
+      beta: 0.3   # Feature distillation
+      gamma: 0.3  # Task loss
+
+# Training configuration
+training:
+  max_epochs: 100
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  optimizer: "adamw"
+  scheduler: "reduce_on_plateau"
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+  
+  # Advanced training
+  use_amp: true
+  use_ema: true
+  ema_decay: 0.9999
+  accumulation_steps: 1
+  
+  # Early stopping
+  early_stop_patience: 15
+  early_stop_metric: "val_loss"
+  early_stop_mode: "min"
+
+# RAG configuration
+rag:
+  enabled: true
+  kb_path: "./data/kb/safety_regulations"
+  model_name: "BAAI/bge-large-zh"
+  top_k: 3
+  use_reranking: true
+
+# Spatial risk fusion
+risk_fusion:
+  enabled: true
+  safety_buffer: 1.2  # meters
+  pixel_to_meter_ratio: 0.01
+  risk_thresholds:
+    warning: 2.0
+    caution: 1.5
+    danger: 1.0
+    critical: 0.5
+
+# Data configuration
+data:
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+  
+  # Augmentation
+  augmentation:
+    enabled: true
+    random_flip: true
+    random_rotation: 15
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - auroc
+    - average_precision
+    - hallucination_rate
+  
+  compute_ci: true
+  n_bootstrap: 1000
+  confidence_level: 0.95
+
+# Hardware requirements
+hardware:
+  min_gpu_memory_gb: 24
+  recommended_gpu: "NVIDIA RTX 4090 or A100"
+  multi_gpu: true
+  strategy: "ddp"

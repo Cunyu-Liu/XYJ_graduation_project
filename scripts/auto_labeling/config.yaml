@@ -1,0 +1,195 @@
+# Qwen3-VL 自动标注配置
+
+# 模型配置
+model:
+  name: "qwen3-vl-plus"
+  api_provider: "dashscope"
+  api_key: ""  # 从环境变量 DASHSCOPE_API_KEY 读取
+  base_url: "https://dashscope.aliyuncs.com/api/v1"
+  temperature: 0.1  # 降低随机性，输出更稳定
+  
+# 标注任务配置
+task:
+  name: "work_at_height_safety_detection"
+  description: "高处作业安全检测标注"
+  
+  classes:
+    - id: 0
+      name: "mewp"
+      color: "#FF5733"
+    - id: 1
+      name: "person"
+      color: "#33FF57"
+    - id: 2
+      name: "harness"
+      color: "#3357FF"
+    - id: 3
+      name: "helmet"
+      color: "#F333FF"
+    - id: 4
+      name: "scaffolding"
+      color: "#33FFF5"
+    - id: 5
+      name: "ladder"
+      color: "#FFF533"
+
+  annotation_type: "bbox"
+  output_format: "coco"
+
+# 输入配置
+input:
+  image_dir: "./data/raw/unlabeled"
+  image_extensions: [".jpg", ".jpeg", ".png", ".bmp"]
+  batch_size: 1
+  max_images: 2
+
+# 输出配置
+output:
+  output_dir: "./data/auto_annotations/qwen3vl_work_at_height"
+  save_visualization: true
+  vis_conf_threshold: 0.5
+  save_intermediate: true
+
+# 提示词配置 - 重点强调坐标格式
+prompt:
+  system_prompt: |
+    你是建筑施工安全检测专家，擅长识别高处作业场景中的安全设备和人员。
+    
+    【可检测类别说明】
+    - helmet(安全帽): 必须戴在头上的硬质防护头盔，不包括拿在手里的或放在地上的
+    - harness(安全带): 穿戴在身上的全身式安全带，包括安全绳和卡扣
+    - person(人员): 完整的作业人员身体，从头顶到脚底
+    - scaffolding(脚手架): 搭建的钢管脚手架结构
+    - ladder(梯子): 直梯、人字梯等登高工具
+    - mewp(高空作业平台): 剪叉式或臂式升降平台车
+
+  user_prompt_template: |
+    请检测图片中的所有高处作业安全相关目标，并进行安全隐患分析。
+    
+    【图片信息】
+    - 图片宽度: {img_width} 像素
+    - 图片高度: {img_height} 像素
+    - 需要检测的类别: {classes}
+    
+    【坐标格式要求 - 非常重要】
+    
+    1. 坐标必须是绝对像素坐标，基于原图尺寸
+    2. 格式: [x1, y1, x2, y2]
+       - x1: 目标左侧到图片左边缘的距离（像素）
+       - y1: 目标顶部到图片上边缘的距离（像素）
+       - x2: 目标右侧到图片左边缘的距离（像素）
+       - y2: 目标底部到图片上边缘的距离（像素）
+    3. 坐标范围：
+       - x1, x2 必须在 0 到 {img_width} 之间
+       - y1, y2 必须在 0 到 {img_height} 之间
+    4. 必须是整数，不要使用小数
+    
+    【标注要求】
+    
+    1. helmet（安全帽）：
+       - 只标注戴在头上的硬质头盔
+       - 边界框必须紧密贴合头盔外轮廓
+       - 示例：如果头盔在图片左上角附近，坐标可能是 [100, 150, 160, 210]
+    
+    2. person（人员）：
+       - 标注整个人的轮廓
+       - 从头顶到脚底，不要漏掉任何部分
+    
+    3. 其他类别：
+       - 边界框必须紧密贴合目标边缘
+       - 不要包含过多的背景区域
+    
+    【安全隐患分析要求】
+    
+    请按照以下步骤进行思考分析：
+    
+    步骤1：观察与统计
+    - 统计图片中人员数量和位置
+    - 识别每个人的PPE佩戴情况（安全帽、安全带、反光背心）
+    - 识别危险源（临边、洞口、脚手架等）
+    
+    步骤2：规范符合性检查
+    - 依据JGJ 80-2016《建筑施工高处作业安全技术规范》
+    - 依据JGJ 59-2011《建筑施工安全检查标准》
+    - 检查：高处作业人员是否正确佩戴安全帽和安全带？
+    - 检查：临边作业是否有防护栏杆？
+    - 检查：脚手架搭设是否符合规范？
+    
+    步骤3：风险识别与评估
+    - 识别潜在的坠落风险
+    - 识别物体打击风险
+    - 评估风险等级（低/中/高/极高）
+    
+    步骤4：整改建议
+    - 针对发现的隐患，给出具体的整改措施
+    - 建议优先整改高风险项目
+    
+    【输出格式】
+    
+    请严格按照以下JSON格式输出，不要添加任何其他文字：
+    
+    {{
+      "annotations": [
+        {{
+          "category": "helmet",
+          "bbox": [285, 312, 338, 365],
+          "confidence": 0.95
+        }},
+        {{
+          "category": "person", 
+          "bbox": [250, 300, 400, 750],
+          "confidence": 0.92
+        }}
+      ],
+      "safety_analysis": {{
+        "scene_type": "脚手架搭设作业",
+        "person_count": 2,
+        "ppe_compliance": {{
+          "helmet_wearing_rate": 1.0,
+          "harness_wearing_rate": 0.5,
+          "issues": ["工人A未佩戴安全带"]
+        }},
+        "identified_hazards": [
+          {{
+            "type": "坠落风险",
+            "description": "工人A在脚手架上作业未系安全带",
+            "severity": "高"
+          }}
+        ],
+        "risk_level": "高",
+        "violated_regulations": ["JGJ_80_2016_4.1.1", "JGJ_59_2011_3.2.1"],
+        "rectification_suggestions": [
+          "立即要求工人A正确佩戴安全带",
+          "加强高处作业安全培训"
+        ]
+      }}
+    }}
+    
+    注意：
+    1. bbox 中的数字必须是基于原图 {img_width}x{img_height} 的绝对像素坐标
+    2. safety_analysis 必须包含所有字段，如果没有隐患则填写空列表或默认值
+
+# 后处理配置
+post_process:
+  conf_threshold: 0.3
+  nms:
+    enabled: true
+    iou_threshold: 0.5
+  bbox_format: "xyxy"
+  
+  # 坐标验证和修正配置
+  coord_validation:
+    enabled: true
+    # 如果坐标看起来是归一化的(0-1)，乘以图片尺寸
+    normalize_threshold: 1.5  # 如果最大坐标小于此值，认为是归一化坐标
+    # 如果坐标超出图片范围，进行裁剪
+    clip_to_image: true
+    # 最小框尺寸(像素)
+    min_box_size: 10
+    # 最大框尺寸比例(相对于图片)
+    max_box_ratio: 0.9
+
+# 日志配置
+logging:
+  level: "INFO"
+  log_file: "./logs/auto_labeling_qwen3vl.log"

@@ -1,0 +1,42 @@
+{
+  "info": {
+    "description": "\u9ad8\u5904\u4f5c\u4e1a\u5b89\u5168\u68c0\u6d4b\u6807\u6ce8",
+    "version": "1.0",
+    "year": 2026,
+    "date_created": "2026-03-14T18:28:21.628944"
+  },
+  "images": [],
+  "annotations": [],
+  "categories": [
+    {
+      "id": 0,
+      "name": "mewp",
+      "supercategory": "object"
+    },
+    {
+      "id": 1,
+      "name": "person",
+      "supercategory": "object"
+    },
+    {
+      "id": 2,
+      "name": "harness",
+      "supercategory": "object"
+    },
+    {
+      "id": 3,
+      "name": "helmet",
+      "supercategory": "object"
+    },
+    {
+      "id": 4,
+      "name": "scaffolding",
+      "supercategory": "object"
+    },
+    {
+      "id": 5,
+      "name": "ladder",
+      "supercategory": "object"
+    }
+  ]
+}

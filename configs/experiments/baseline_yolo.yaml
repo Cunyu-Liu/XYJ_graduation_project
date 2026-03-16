@@ -1,0 +1,47 @@
+# Baseline Experiment: YOLOv8 Only
+# This configuration tests pure object detection without VLM reasoning
+
+# Inherit from base config
+defaults:
+  - ../config
+
+# Experiment metadata
+experiment_name: "baseline_yolo"
+description: "Pure YOLOv8 object detection without VLM reasoning capabilities"
+seed: 42
+
+# Model configuration
+model:
+  name: "YOLOv8Baseline"
+  backbone: "yolov8m"
+  num_classes: 6  # person, helmet, vest, edge, opening, guardrail
+  pretrained: true
+
+# Training configuration
+training:
+  max_epochs: 100
+  lr: 0.01
+  optimizer: "sgd"
+  scheduler: "cosine"
+  
+  # Disable VLM-specific features
+  use_amp: true
+  use_ema: false
+  
+  # Early stopping
+  early_stop_patience: 20
+  early_stop_metric: "val_map@0.5"
+  early_stop_mode: "max"
+
+# Data configuration
+data:
+  batch_size: 16
+  num_workers: 4
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    - map@0.5
+    - map@0.75
+    - precision
+    - recall

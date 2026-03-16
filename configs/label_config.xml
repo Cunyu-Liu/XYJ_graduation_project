@@ -1,0 +1,152 @@
+<!-- LabelStudio 标注配置模板 -->
+<!-- 用于施工安全场景的多目标检测和关系标注 -->
+
+<View>
+  <Image name="image" value="$image" zoom="true"/>
+  
+  <!-- 1. 人员检测（矩形框） -->
+  <RectangleLabels name="person" toName="image" 
+                   showInline="true">
+    <Label value="person" background="#1E3A8A" 
+           hotkey="p" tooltip="作业人员"/>
+  </RectangleLabels>
+  
+  <!-- 2. PPE检测（个人防护装备） -->
+  <RectangleLabels name="ppe" toName="image"
+                   showInline="true">
+    <Label value="helmet" background="#16A34A" 
+           hotkey="h" tooltip="安全帽"/>
+    <Label value="vest" background="#CA8A04" 
+           hotkey="v" tooltip="反光背心"/>
+    <Label value="harness" background="#9333EA" 
+           hotkey="a" tooltip="安全带"/>
+    <Label value="gloves" background="#DB2777" 
+           hotkey="g" tooltip="手套"/>
+    <Label value="safety_shoes" background="#4B5563" 
+           hotkey="s" tooltip="安全鞋"/>
+  </RectangleLabels>
+  
+  <!-- 3. 环境危险源（多边形分割） -->
+  <PolygonLabels name="environment" toName="image"
+                 showInline="true">
+    <Label value="edge" background="#DC2626" 
+           hotkey="e" tooltip="临边（楼层边缘）"/>
+    <Label value="opening" background="#EA580C" 
+           hotkey="o" tooltip="洞口"/>
+    <Label value="guardrail" background="#16A34A" 
+           hotkey="r" tooltip="防护栏"/>
+    <Label value="scaffold" background="#7C3AED" 
+           hotkey="c" tooltip="脚手架"/>
+    <Label value="hole_cover" background="#0891B2" 
+           hotkey="l" tooltip="洞口盖板"/>
+    <Label value="safety_net" background="#059669" 
+           hotkey="n" tooltip="安全网"/>
+  </PolygonLabels>
+  
+  <!-- 4. 安全标志 -->
+  <RectangleLabels name="signs" toName="image"
+                   showInline="true">
+    <Label value="warning_sign" background="#F59E0B" 
+           hotkey="w" tooltip="警告标志"/>
+    <Label value="prohibition_sign" background="#EF4444" 
+           hotkey="b" tooltip="禁止标志"/>
+    <Label value="mandatory_sign" background="#3B82F6" 
+           hotkey="m" tooltip="指令标志"/>
+  </RectangleLabels>
+  
+  <!-- 5. 关系标注（关键创新） -->
+  <Relations>
+    <Relation value="near" 
+              color="#6B7280"
+              tooltip="人员在危险源附近"/>
+    <Relation value="on" 
+              color="#F59E0B"
+              tooltip="人员在危险源上"/>
+    <Relation value="under" 
+              color="#8B5CF6"
+              tooltip="人员在危险源下方"/>
+    <Relation value="violates" 
+              color="#DC2626"
+              tooltip="违反安全距离规则"/>
+    <Relation value="wearing" 
+              color="#10B981"
+              tooltip="人员佩戴PPE"/>
+    <Relation value="not_wearing" 
+              color="#EF4444"
+              tooltip="人员未佩戴PPE"/>
+  </Relations>
+  
+  <!-- 6. 属性标注（右侧栏） -->
+  <View style="margin-top: 20px; padding: 15px; background: #f3f4f6; border-radius: 8px;">
+    <Header value="对象属性标注"/>
+    
+    <!-- 人员属性 -->
+    <View visibleWhen="region-label">
+      <Header value="人员活动类型" size="4"/>
+      <Choices name="activity" toName="image"
+               choice="single" showInLine="true">
+        <Choice value="standing" hotkey="1" tooltip="站立"/>
+        <Choice value="walking" hotkey="2" tooltip="行走"/>
+        <Choice value="climbing" hotkey="3" tooltip="攀爬"/>
+        <Choice value="operating" hotkey="4" tooltip="操作设备"/>
+        <Choice value="carrying" hotkey="5" tooltip="搬运物品"/>
+      </Choices>
+      
+      <Header value="PPE状态" size="4" style="margin-top: 10px;"/>
+      <Choices name="ppe_helmet" toName="image"
+               choice="single" showInLine="true">
+        <Choice value="helmet_yes" background="#10B981" tooltip="戴安全帽"/>
+        <Choice value="helmet_no" background="#EF4444" tooltip="未戴安全帽"/>
+      </Choices>
+      
+      <Choices name="ppe_vest" toName="image"
+               choice="single" showInLine="true">
+        <Choice value="vest_yes" background="#10B981" tooltip="穿反光背心"/>
+        <Choice value="vest_no" background="#EF4444" tooltip="未穿反光背心"/>
+      </Choices>
+      
+      <Choices name="ppe_harness" toName="image"
+               choice="single" showInLine="true">
+        <Choice value="harness_yes" background="#10B981" tooltip="系安全带"/>
+        <Choice value="harness_no" background="#EF4444" tooltip="未系安全带"/>
+      </Choices>
+    </View>
+    
+    <!-- 风险等级 -->
+    <View style="margin-top: 15px;">
+      <Header value="风险等级评估" size="4"/>
+      <Choices name="risk_level" toName="image"
+               choice="single" showInLine="true">
+        <Choice value="risk_0" background="#10B981" tooltip="低风险"/>
+        <Choice value="risk_1" background="#F59E0B" tooltip="中风险"/>
+        <Choice value="risk_2" background="#EF4444" tooltip="高风险"/>
+        <Choice value="risk_3" background="#7F1D1D" tooltip="极高风险"/>
+      </Choices>
+    </View>
+    
+    <!-- 环境属性 -->
+    <View visibleWhen="region-label" style="margin-top: 15px;">
+      <Header value="临边/洞口属性" size="4"/>
+      <Choices name="has_guardrail" toName="image"
+               choice="single" showInLine="true">
+        <Choice value="guardrail_yes" background="#10B981" tooltip="有防护栏"/>
+        <Choice value="guardrail_no" background="#EF4444" tooltip="无防护栏"/>
+      </Choices>
+      
+      <Choices name="has_safety_net" toName="image"
+               choice="single" showInLine="true">
+        <Choice value="net_yes" background="#10B981" tooltip="有安全网"/>
+        <Choice value="net_no" background="#EF4444" tooltip="无安全网"/>
+      </Choices>
+    </View>
+    
+    <!-- 备注 -->
+    <View style="margin-top: 15px;">
+      <Header value="备注" size="4"/>
+      <TextArea name="note" toName="image" 
+                placeholder="添加备注信息..."
+                rows="3"/>
+    </View>
+  </View>
+  
+</View>

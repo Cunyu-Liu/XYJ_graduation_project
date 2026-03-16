@@ -1,0 +1,73 @@
+{
+  "image_name": "IMG_20_jpg.rf.67629d4a1350ac003f71c80a23eed044.jpg",
+  "width": 640,
+  "height": 640,
+  "annotations": [
+    {
+      "category": "person",
+      "bbox": [
+        275.2,
+        96.0,
+        403.2,
+        371.2
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "person",
+      "bbox": [
+        371.2,
+        284.8,
+        408.96000000000004,
+        396.8
+      ],
+      "confidence": 0.95,
+      "category_id": 1,
+      "attributes": null
+    },
+    {
+      "category": "ladder",
+      "bbox": [
+        246.4,
+        281.6,
+        408.96000000000004,
+        409.6
+      ],
+      "confidence": 0.95,
+      "category_id": 5,
+      "attributes": null
+    }
+  ],
+  "safety_analysis": {
+    "scene_type": "梯子高处作业",
+    "person_count": 2,
+    "risk_level": "高",
+    "ppe_compliance": {
+      "helmet_wearing_rate": 0.0,
+      "harness_wearing_rate": 0.0,
+      "issues": [
+        "工人A未佩戴安全帽",
+        "工人A未系安全带"
+      ]
+    },
+    "identified_hazards": [
+      {
+        "type": "坠落风险",
+        "description": "工人A在梯子上作业未佩戴安全帽和安全带，且梯子无防滑措施",
+        "severity": "高"
+      }
+    ],
+    "violated_regulations": [
+      "JGJ_80_2016_3.0.5",
+      "JGJ_80_2016_5.2.1",
+      "JGJ_59_2011_3.2.1"
+    ],
+    "rectification_suggestions": [
+      "立即停止作业，要求工人A正确佩戴安全帽和全身式安全带",
+      "检查梯子稳定性，确保底部防滑并设置专人扶持",
+      "对作业人员进行高处作业安全规范专项培训"
+    ]
+  }
+}

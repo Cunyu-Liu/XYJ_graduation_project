@@ -1,0 +1,112 @@
+{
+  "info": {
+    "description": "高处作业安全检测标注",
+    "version": "1.0",
+    "year": 2026,
+    "date_created": "2026-03-16T15:46:41.624355"
+  },
+  "images": [
+    {
+      "id": 1,
+      "file_name": "IMG_9402_jpg.rf.a23ba8c01560a97f57ff2d8d25d680d1.jpg",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "id": 2,
+      "file_name": "IMG_20_jpg.rf.67629d4a1350ac003f71c80a23eed044.jpg",
+      "width": 640,
+      "height": 640
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 4,
+      "bbox": [
+        0.0,
+        0.0,
+        409.6,
+        409.6
+      ],
+      "area": 167772.16000000003,
+      "iscrowd": 0,
+      "score": 0.98
+    },
+    {
+      "id": 2,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        275.2,
+        96.0,
+        128.0,
+        275.2
+      ],
+      "area": 35225.6,
+      "iscrowd": 0,
+      "score": 0.95
+    },
+    {
+      "id": 3,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        371.2,
+        284.8,
+        37.76000000000005,
+        112.0
+      ],
+      "area": 4229.120000000005,
+      "iscrowd": 0,
+      "score": 0.95
+    },
+    {
+      "id": 4,
+      "image_id": 2,
+      "category_id": 5,
+      "bbox": [
+        246.4,
+        281.6,
+        162.56000000000003,
+        128.0
+      ],
+      "area": 20807.680000000004,
+      "iscrowd": 0,
+      "score": 0.95
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "mewp",
+      "supercategory": "object"
+    },
+    {
+      "id": 1,
+      "name": "person",
+      "supercategory": "object"
+    },
+    {
+      "id": 2,
+      "name": "harness",
+      "supercategory": "object"
+    },
+    {
+      "id": 3,
+      "name": "helmet",
+      "supercategory": "object"
+    },
+    {
+      "id": 4,
+      "name": "scaffolding",
+      "supercategory": "object"
+    },
+    {
+      "id": 5,
+      "name": "ladder",
+      "supercategory": "object"
+    }
+  ]
+}

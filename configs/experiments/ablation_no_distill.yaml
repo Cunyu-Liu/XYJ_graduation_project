@@ -1,0 +1,54 @@
+# Ablation Study: No Distillation
+# Tests 8B model trained directly without teacher knowledge distillation
+
+defaults:
+  - ../config
+
+# Experiment metadata
+experiment_name: "ablation_no_distill"
+description: "8B model direct fine-tuning without knowledge distillation"
+seed: 42
+
+# Model configuration
+model:
+  name: "EquivariantGNN-NoDistill"
+  node_dim: 128
+  edge_dim: 3
+  hidden_dim: 256
+  output_dim: 5
+  num_layers: 4
+  dropout: 0.3
+  
+  # No distillation
+  use_distillation: false
+  teacher_model: null
+
+# Training configuration
+training:
+  max_epochs: 100
+  lr: 1.0e-4
+  optimizer: "adamw"
+  scheduler: "reduce_on_plateau"
+  
+  # Standard training
+  use_amp: true
+  use_ema: true
+  ema_decay: 0.9999
+  
+  # Loss weights (no distillation components)
+  loss_weights:
+    task: 1.0
+
+# Data configuration
+data:
+  batch_size: 32
+  num_workers: 4
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - auroc

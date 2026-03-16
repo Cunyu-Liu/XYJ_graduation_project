@@ -1,0 +1,40 @@
+# Baseline Experiment: GPT-4V Direct Inference
+# This configuration tests GPT-4V without RAG augmentation
+
+defaults:
+  - ../config
+
+# Experiment metadata
+experiment_name: "baseline_gpt4v"
+description: "GPT-4V direct inference without RAG or distillation"
+seed: 42
+
+# Model configuration
+model:
+  name: "GPT4VBaseline"
+  provider: "openai"
+  model_id: "gpt-4-vision-preview"
+  temperature: 0.0
+  max_tokens: 1024
+
+# No training for GPT-4V (inference only)
+training:
+  max_epochs: 0  # Zero-shot inference
+
+# Data configuration
+data:
+  batch_size: 1  # API rate limiting
+  num_workers: 0
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - hallucination_rate
+  
+  # Cost tracking
+  track_api_costs: true
+  api_cost_per_1k_tokens: 0.01  # USD

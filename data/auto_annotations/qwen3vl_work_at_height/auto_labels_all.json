@@ -1,0 +1,105 @@
+[
+  {
+    "image_path": "./data/raw/unlabeled/test_site_001.jpg",
+    "image_id": "test_site_001",
+    "detections": [
+      {
+        "category": "person",
+        "bbox": {"x1": 245, "y1": 312, "x2": 398, "y2": 756},
+        "confidence": 0.95,
+        "attributes": {"pose": "standing"}
+      },
+      {
+        "category": "helmet",
+        "bbox": {"x1": 285, "y1": 312, "x2": 338, "y2": 365},
+        "confidence": 0.92,
+        "attributes": {"color": "yellow", "worn_correctly": true}
+      },
+      {
+        "category": "person",
+        "bbox": {"x1": 512, "y1": 298, "x2": 645, "y2": 689},
+        "confidence": 0.88,
+        "attributes": {"pose": "working"}
+      },
+      {
+        "category": "helmet",
+        "bbox": {"x1": 548, "y1": 298, "x2": 598, "y2": 348},
+        "confidence": 0.85,
+        "attributes": {"color": "red", "worn_correctly": true}
+      },
+      {
+        "category": "scaffolding",
+        "bbox": {"x1": 100, "y1": 400, "x2": 750, "y2": 800},
+        "confidence": 0.90
+      }
+    ],
+    "scene_description": "两名工人在脚手架上进行高处作业，场景为建筑施工工地，背景可见建筑主体",
+    "risk_assessment": "检测到1名工人未正确佩戴安全带，存在坠落风险。依据JGJ 80-2016第4.1.1条，高处作业人员必须正确佩戴安全带。",
+    "confidence": 0.88,
+    "reasoning": "## 步骤1：观察与统计\n- 图片中共有2名作业人员\n- 人员位置：工人A位于左侧脚手架(245,312)，工人B位于中间位置(512,298)\n- PPE佩戴情况：\n  - 安全帽：2人都佩戴（黄色和红色各1顶）\n  - 安全带：仅检测到1人佩戴\n  - 反光背心：未明确识别\n\n## 步骤2：规范符合性检查\n根据JGJ 80-2016《建筑施工高处作业安全技术规范》：\n- 第4.1.1条：高处作业人员必须正确佩戴安全带\n- 第3.0.1条：进入施工现场必须佩戴安全帽\n\n## 步骤3：风险识别与评估\n- 坠落风险：工人B在脚手架上作业但未系安全带，风险等级：高\n- 防护检查：脚手架有护栏，符合基本要求\n\n## 步骤4：整改建议\n1. 立即要求工人B系好安全带\n2. 加强安全教育培训\n3. 安排专职安全员现场监督",
+    "safety_analysis": {
+      "scene_type": "脚手架搭设作业",
+      "person_count": 2,
+      "ppe_compliance": {
+        "helmet_wearing_rate": 1.0,
+        "harness_wearing_rate": 0.5,
+        "issues": ["工人B未佩戴安全带"]
+      },
+      "identified_hazards": [
+        {
+          "type": "坠落风险",
+          "description": "工人B在脚手架上作业未系安全带",
+          "severity": "高",
+          "location": "脚手架中部区域"
+        }
+      ],
+      "risk_level": "高",
+      "violated_regulations": ["JGJ_80_2016_4.1.1", "JGJ_59_2011_3.2.1"],
+      "rectification_suggestions": [
+        "立即要求工人B正确佩戴安全带",
+        "加强高处作业安全培训",
+        "设置专职安全员现场监督"
+      ]
+    }
+  },
+  {
+    "image_path": "./data/raw/unlabeled/test_site_002.jpg",
+    "image_id": "test_site_002",
+    "detections": [
+      {
+        "category": "person",
+        "bbox": {"x1": 400, "y1": 250, "x2": 520, "y2": 600},
+        "confidence": 0.91
+      },
+      {
+        "category": "helmet",
+        "bbox": {"x1": 435, "y1": 250, "x2": 485, "y2": 300},
+        "confidence": 0.88,
+        "attributes": {"color": "white"}
+      },
+      {
+        "category": "harness",
+        "bbox": {"x1": 415, "y1": 320, "x2": 505, "y2": 480},
+        "confidence": 0.82,
+        "attributes": {"color": "orange", "connected": true}
+      }
+    ],
+    "scene_description": "一名工人在临边位置进行作业，已佩戴安全帽和安全带，背景为楼层边缘",
+    "risk_assessment": "作业人员PPE佩戴完整，安全带正确系挂，符合安全规范要求。",
+    "confidence": 0.92,
+    "reasoning": "## 步骤1：观察与统计\n- 图片中有1名作业人员\n- 位于楼层临边位置\n- PPE佩戴情况：安全帽、安全带均正确佩戴\n\n## 步骤2：规范符合性检查\n- JGJ 80-2016第4.1.1条：高处作业人员必须正确佩戴安全带 ✓\n- JGJ 80-2016第4.1.2条：安全带应高挂低用 ✓\n\n## 步骤3：风险评估\n- 临边作业风险已有效控制\n- 风险等级：低",
+    "safety_analysis": {
+      "scene_type": "临边作业",
+      "person_count": 1,
+      "ppe_compliance": {
+        "helmet_wearing_rate": 1.0,
+        "harness_wearing_rate": 1.0,
+        "issues": []
+      },
+      "identified_hazards": [],
+      "risk_level": "低",
+      "violated_regulations": [],
+      "rectification_suggestions": ["继续保持，定期安全检查"]
+    }
+  }
+]

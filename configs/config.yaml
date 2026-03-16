@@ -1,0 +1,110 @@
+# Construction Safety VLM - Main Configuration
+# This is the main configuration file for the project
+
+# Random seed for reproducibility
+seed: 42
+
+# Data configuration
+data:
+  data_dir: "./data/processed"
+  raw_data_dir: "./data/raw"
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  
+  # Data augmentation
+  augmentation:
+    enabled: true
+    random_flip: true
+    random_rotation: 15  # degrees
+    color_jitter: 0.2
+
+# Model configuration
+model:
+  name: "EquivariantGNN"
+  node_dim: 128
+  edge_dim: 3
+  hidden_dim: 256
+  output_dim: 5  # Number of risk levels
+  num_layers: 4
+  dropout: 0.3
+  pooling: "mean"  # mean, max, add
+  
+  # Pretrained weights
+  pretrained: null  # Path to pretrained weights or null
+
+# Training configuration
+training:
+  max_epochs: 100
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  
+  # Optimizer settings
+  optimizer: "adamw"  # adam, adamw, sgd
+  scheduler: "reduce_on_plateau"  # step, cosine, reduce_on_plateau
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+  
+  # Advanced training settings
+  use_amp: true
+  use_ema: true
+  ema_decay: 0.9999
+  accumulation_steps: 1
+  
+  # Early stopping
+  early_stop_patience: 15
+  early_stop_metric: "val_loss"
+  early_stop_mode: "min"
+  
+  # Checkpointing
+  save_every_n_epochs: 5
+  keep_last_n_checkpoints: 3
+
+# Evaluation configuration
+evaluation:
+  batch_size: 64
+  num_workers: 4
+  compute_ci: true
+  n_bootstrap: 1000
+  confidence_level: 0.95
+  
+  # Metrics to compute
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - auroc
+    - average_precision
+
+# Output configuration
+output_dir: "./outputs"
+log_dir: "./logs"
+experiment_name: null  # Auto-generated if null
+
+# Logging configuration
+logging:
+  level: "INFO"
+  use_wandb: false
+  wandb_project: "construction-safety-vlm"
+  use_tensorboard: true
+  log_every_n_steps: 10
+
+# Hardware configuration
+hardware:
+  device: "auto"  # auto, cpu, cuda, cuda:0
+  mixed_precision: true
+  compile_model: false  # PyTorch 2.0 compile
+  
+  # Multi-GPU settings
+  multi_gpu: false
+  strategy: "ddp"  # ddp, dp
+
+# Reproducibility settings
+reproducibility:
+  deterministic: true
+  benchmark: false
+  warn_only: false
