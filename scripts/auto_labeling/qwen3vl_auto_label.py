@@ -1107,7 +1107,7 @@ class Qwen3VLAnnotator:
 
 def main():
     parser = argparse.ArgumentParser(description='Qwen3-VL 自动标注脚本')
-    parser.add_argument('--config', type=str, default='config.yaml',
+    parser.add_argument('--config', type=str, default=None,
                        help='配置文件路径')
     parser.add_argument('--image-dir', type=str, default=None,
                        help='待标注图片目录（覆盖配置文件）')
@@ -1115,12 +1115,56 @@ def main():
                        help='输出目录（覆盖配置文件）')
     parser.add_argument('--model', type=str, default=None,
                        help='模型名称（覆盖配置文件）')
+    parser.add_argument('--limit', type=int, default=None,
+                       help='限制处理的最大图片数量')
     
     args = parser.parse_args()
     
-    # 加载配置
-    with open(args.config, 'r', encoding='utf-8') as f:
-        config = yaml.safe_load(f)
+    # 加载配置或创建默认配置
+    if args.config and os.path.exists(args.config):
+        with open(args.config, 'r', encoding='utf-8') as f:
+            config = yaml.safe_load(f)
+    else:
+        # 创建默认配置
+        config = {
+            'model': {
+                'name': args.model or 'qwen3-vl-235b-a22b-thinking',
+                'temperature': 0.7
+            },
+            'task': {
+                'type': 'object_detection',
+                'classes': [
+                    {'id': 1, 'name': 'person', 'description': '施工人员', 'color': '#FF6B6B'},
+                    {'id': 2, 'name': 'helmet', 'description': '安全帽', 'color': '#4ECDC4'},
+                    {'id': 3, 'name': 'harness', 'description': '安全带', 'color': '#45B7D1'},
+                    {'id': 4, 'name': 'guardrail', 'description': '防护栏杆', 'color': '#96CEB4'},
+                    {'id': 5, 'name': 'edge', 'description': '临边', 'color': '#FFEAA7'}
+                ]
+            },
+            'input': {
+                'image_dir': args.image_dir or 'data/raw/unlabeled',
+                'file_pattern': '*.jpg',
+                'limit': args.limit
+            },
+            'output': {
+                'output_dir': args.output_dir or 'data/annotations/auto_labeled',
+                'formats': ['coco', 'json'],
+                'save_visualization': True,
+                'save_intermediate': True
+            },
+            'prompt': {
+                'system_prompt': '你是施工安全专家。请检测图片中的安全相关目标，并分析安全隐患。输出JSON格式。',
+                'user_prompt_template': '请检测图片中的施工人员、安全帽、安全带、防护栏杆、临边等目标。图片尺寸: {img_width}x{img_height}。以JSON格式返回检测结果。'
+            },
+            'post_process': {
+                'conf_threshold': 0.5,
+                'nms': {'enabled': True, 'iou_threshold': 0.5},
+                'coord_validation': {'enabled': True, 'min_box_size': 10, 'max_box_ratio': 0.9}
+            },
+            'logging': {
+                'level': 'INFO'
+            }
+        }
     
     # 命令行参数覆盖
     if args.image_dir:
@@ -1129,6 +1173,8 @@ def main():
         config['output']['output_dir'] = args.output_dir
     if args.model:
         config['model']['name'] = args.model
+    if args.limit:
+        config['input']['limit'] = args.limit
     
     # 运行标注
     annotator = Qwen3VLAnnotator(config)

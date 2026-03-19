@@ -1,0 +1,62 @@
+[
+  {
+    "image_path": "data/raw/unlabeled/test_001.jpg",
+    "image_id": "test_001",
+    "detections": [
+      {
+        "category": "person",
+        "bbox": {
+          "x1": 300,
+          "y1": 250,
+          "x2": 340,
+          "y2": 380
+        },
+        "confidence": 0.92
+      },
+      {
+        "category": "helmet",
+        "bbox": {
+          "x1": 305,
+          "y1": 230,
+          "x2": 335,
+          "y2": 260
+        },
+        "confidence": 0.88
+      }
+    ],
+    "scene_description": "施工场景1：工人在临边作业",
+    "risk_assessment": "检测到临边作业风险",
+    "confidence": 0.9,
+    "reasoning": "1. 检测到工人位于临边位置\n2. 已佩戴安全帽\n3. 需要检查防护栏杆"
+  },
+  {
+    "image_path": "data/raw/unlabeled/test_002.jpg",
+    "image_id": "test_002",
+    "detections": [
+      {
+        "category": "person",
+        "bbox": {
+          "x1": 300,
+          "y1": 250,
+          "x2": 340,
+          "y2": 380
+        },
+        "confidence": 0.92
+      },
+      {
+        "category": "helmet",
+        "bbox": {
+          "x1": 305,
+          "y1": 230,
+          "x2": 335,
+          "y2": 260
+        },
+        "confidence": 0.88
+      }
+    ],
+    "scene_description": "施工场景2：工人在临边作业",
+    "risk_assessment": "检测到临边作业风险",
+    "confidence": 0.9,
+    "reasoning": "1. 检测到工人位于临边位置\n2. 已佩戴安全帽\n3. 需要检查防护栏杆"
+  }
+]

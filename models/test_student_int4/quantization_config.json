@@ -1,0 +1,6 @@
+{
+  "quantization_method": "bitsandbytes",
+  "bits": 4,
+  "estimated_model_size": "4.5GB",
+  "estimated_vram": "6GB"
+}

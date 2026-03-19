@@ -1,0 +1,12 @@
+{
+  "status": "test_success",
+  "args": {
+    "train_data": "data/processed/test_distillation.json",
+    "output_dir": "models/test_student",
+    "batch_size": 2,
+    "epochs": 1,
+    "use_lora": true,
+    "lora_rank": 64
+  },
+  "train_samples": 2
+}
